@@ -1,0 +1,1 @@
+![Two DSH instances exchanging plugin inventory and configuration data over a LAN](preview.svg)

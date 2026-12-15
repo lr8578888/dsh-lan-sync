@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "LAN sync",
+    "description": "Sync the plugin list and plugin configuration data between DeepSeek Harness instances on the same LAN. Each node announces itself over UDP, exposes a token-protected peer API, and the Plugins > LAN sync tab discovers peers, shows the diff and applies the peer's plugin inventory or configuration data to this profile.",
+    "detail": "docs/DETAIL.md"
+  }
+}

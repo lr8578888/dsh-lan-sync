@@ -1,0 +1,24 @@
+# dsh-lan-sync: one Host row owns LAN discovery, the peer API and the
+# same-origin UI API. All tunables live here so the profile patch survives
+# plugin upgrades.
+- insert:
+    - id: lan-sync
+      name: dsh-lan-sync
+      config:
+        # Peer-to-peer HTTP port (bound on every interface).
+        port: 47890
+        # UDP port used for discovery broadcasts.
+        discoveryPort: 47891
+        # Announce period in milliseconds.
+        announceMs: 5000
+        # A peer that has not announced for this long shows as offline.
+        peerTtlMs: 25000
+        # Peer request timeout in milliseconds.
+        timeoutMs: 5000
+        # Shown to other nodes; empty means this machine's host name.
+        displayName: ''
+        # Shared secret peers must present. Empty means auto-generated and
+        # read from the UI (or set per peer from the UI).
+        token: ''
+        # Whether plugin configuration data that looks secret is shared.
+        includeSensitive: false

@@ -1,0 +1,61 @@
+{
+  "name": "dsh-lan-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sync plugin inventory and plugin configuration data between DeepSeek Harness instances on the same LAN.",
+  "type": "module",
+  "license": "MIT",
+  "author": "lr8578888",
+  "icon": "./icon.svg",
+  "keywords": [
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "dsh-plugin",
+    "dsh-bundle",
+    "lan",
+    "local-network",
+    "plugin-sync",
+    "configuration-sync"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lr8578888/dsh-lan-sync.git"
+  },
+  "homepage": "https://github.com/lr8578888/dsh-lan-sync#readme",
+  "bugs": {
+    "url": "https://github.com/lr8578888/dsh-lan-sync/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
